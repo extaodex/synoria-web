@@ -1,0 +1,14 @@
+{
+  "name": "SYNORIA — Orientation gynécologique",
+  "short_name": "SYNORIA",
+  "description": "Aide à l'orientation face à un symptôme gynécologique. Pas de diagnostic, pas de traitement.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f3",
+  "theme_color": "#0f6a5a",
+  "icons": [
+    { "src": "public/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

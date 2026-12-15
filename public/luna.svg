@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Luna">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#eaf6f2"/>
+      <stop offset="100%" stop-color="#cfe8e1"/>
+    </linearGradient>
+  </defs>
+  <circle cx="48" cy="48" r="46" fill="url(#bg)" stroke="#b9d8cf" stroke-width="2"/>
+  <circle cx="48" cy="36" r="14" fill="none" stroke="#1a6a5a" stroke-width="2.4"/>
+  <path d="M33 58c3.5-7 8.8-10.5 15-10.5S59.5 51 63 58c2 3.8 3 7.8 3 12H30c0-4.2 1-8.2 3-12Z" fill="#1a6a5a" fill-opacity="0.12" stroke="#1a6a5a" stroke-width="2.2"/>
+  <circle cx="48" cy="36" r="4.5" fill="#e8b7a8"/>
+  <path d="M42 35.5c1.5-1.8 3.6-2.8 6-2.8s4.5 1 6 2.8" fill="none" stroke="#1a6a5a" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

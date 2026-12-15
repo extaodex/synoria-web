@@ -1,0 +1,138 @@
+SYNORIA — DOSSIER DE RECHERCHES (références >= 2024)
+=====================================================
+But : fonder les règles d'orientation (urgence / consultation / pharmacie / surveillance)
+sur des sources publiques, datées de 2024 ou plus récentes (version utilisée).
+SYNORIA oriente uniquement. Elle ne diagnostique pas et ne prescrit pas.
+Contenu à valider par un comité médical avant usage réel.
+
+Règle d'inclusion : référence retenue si la version utilisée (published/updated) >= 2024-01-01.
+Date de constitution du dossier : 2026-05.
+
+[R01] OMS — WHO recommendations on maternal health (2nd ed.)
+  - Publié : 2025-03-21
+  - URL : https://www.who.int/publications/i/item/9789240080591
+  - Usage SYNORIA : signes de danger grossesse (saignement, douleur, convulsions, fièvre, malaise),
+    hémorragie du post-partum, pré-éclampsie. Justifie l'orientation URGENCE pour saignement pendant
+    la grossesse et pour les signes de danger obstétricaux.
+
+[R02] OMS / FIGO / ICM — Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage
+  - Publié : 2025-09-25
+  - URL : https://iris.who.int/server/api/core/bitstreams/88bf11a5-93b6-4d6b-bdaa-856b46c8ed3c/content
+  - Usage : définition opérationnelle hémorragie, seuils de perte, vigilance immédiate. Justifie
+    l'urgence sur saignement abondant.
+
+[R03] OMS — WHO consolidated operational handbook on sexually transmitted infections
+  - Publié : 2026-02-10
+  - URL : https://iris.who.int/server/api/core/bitstreams/25ba8bf6-284d-4908-b688-497f0083e9bd/content
+  - Usage : prise en charge syndromique (écoulements vaginaux, douleur abdominale basse, dysurie,
+    ulcérations). Justifie consultation pour pertes anormales/douleur pelvienne/fièvre ; pas d'autotraitement.
+
+[R04] OMS — Updated recommendations for the treatment of N. gonorrhoeae, C. trachomatis and T. pallidum
+  - Publié : 2024-01-01
+  - URL : https://iris.who.int/bitstream/handle/10665/378213/9789240090767-eng.pdf
+  - Usage : traitement des IST le jour de la visite par un professionnel. Justifie orientation vers
+    centre de santé (pas automédication), y compris pour démangeaisons/plaies.
+
+[R05] IARC / GLOBOCAN — Togo cancer fact sheet, 2024 estimates (v1.0)
+  - Publié : 2026-09-30 (estimations 2024)
+  - URL : https://gco.iarc.who.int/media/globocan/factsheets/populations/768-togo-fact-sheet.pdf
+  - Usage : contexte Togo (sein, col de l'utérus). Justifie la prudence sur masse mammaire,
+    saignements anormaux et la nécessité de consulter ; AUCUN diagnostic par le site.
+
+[R06] IARC / GLOBOCAN — Western Africa cancer fact sheet, 2024 estimates (v1.0)
+  - Publié : 2026-09-30 (estimations 2024)
+  - URL : https://gco.iarc.who.int/media/globocan/factsheets/populations/914-western-africa-fact-sheet.pdf
+  - Usage : contexte régional Afrique de l'Ouest.
+
+[R07] NICE — Heavy menstrual bleeding: assessment and management (NG88)
+  - Publié : 2018-03-14, mis à jour : 2026-07-07 (version utilisée >= 2024)
+  - URL : https://www.nice.org.uk/guidance/ng88
+  - Usage : évaluation saignement menstruel abondant, retentissement (anémie/malaise), critères de
+    référence, signaux d'alerte. Justifie consultation/urgence selon abondance, durée, malaise.
+
+[R08] NICE — Ectopic pregnancy and miscarriage (NG126)
+  - Publié : 2019-04-17, mis à jour : 2026-06-17 (version utilisée >= 2024)
+  - URL : https://www.nice.org.uk/guidance/ng126
+  - Usage : douleur + grossesse/test positif, saignement début de grossesse. Justifie urgence/
+    consultation rapide en cas de grossesse possible avec douleur ou saignement.
+
+[R09] NICE — Suspected cancer: recognition and referral (NG12)
+  - Publié : 2015-06-23, mis à jour : 2026-04-15 (version utilisée >= 2024)
+  - URL : https://www.nice.org.uk/guidance/ng12
+  - Usage : critères de référence (saignement post-ménopausique, intermenstruel/post-coïtal persistant,
+    masse mammaire, écoulement mamelonnaire sanglant/unilatéral, aspect peau/mamelon). Le site ne dit
+    JAMAIS "cancer" ; il oriente vers examen.
+
+[R10] OMS — WHO guideline for screening and treatment of cervical pre-cancer lesions (HPV DNA)
+  - Publié : 2026-05-08
+  - URL : https://www.who.int/publications/i/item/9789240121744
+  - Usage : dépistage HPV primaire, auto-prélèvement. Contexte de prévention (pas orientation diagnostic).
+
+[R11] OMS — Cervical Cancer 2025 Toolkit
+  - Publié : 2025-11-15
+  - URL : https://cdn.who.int/media/docs/default-source/cervical-cancer/cervical-cancer-2025-toolkit.pdf
+  - Usage : cibles 90-70-90, messages prévention. Contexte.
+
+[R12] OMS — Patient navigation for early detection, diagnosis and treatment of breast cancer
+  - Publié : 2024-10-11
+  - URL : https://www.who.int/publications/i/item/9789240100954
+  - Usage : parcours symptôme mammaire, délai diagnostic 60 jours. Justifie orientation consultation
+    rapide pour masse/écoulement/changement sein.
+
+[R13] OMS AFRO — Evaluation and workup for suspected breast cancer using a primary health care approach
+  - Publié : 2026-09-21
+  - URL : https://afro.who.int/publications/evaluation-and-workup-suspected-breast-cancer-using-primary-health-care-approach
+  - Usage : évaluation clinique du sein en soins primaires (adapté Afrique). Justifie examen clinique
+    pour toute boule persistante/changement.
+
+[R14] Ministère de l'Accès aux Soins (Togo) — Programme WEZOU
+  - Publié : 2024-12-24
+  - URL : https://accesauxsoins.gouv.tg/projet/wezou
+  - Usage : contexte Togo (prise en charge grossesse/accouchement subventionnée). Mention informative.
+
+[R15] Ministère de l'Accès aux Soins (Togo) — AMU dès 2024
+  - Publié : 2024-10-28
+  - URL : https://accesauxsoins.gouv.tg/assurance-maladie-universelle-au-togo-un-pas-historique-vers-la-couverture-sante-pour-tous-des-2024
+  - Usage : niveaux de recours (USP, hôpital de district, CHR, CHU). Contexte orientation Togo.
+
+[R16] OMS — Toolkit for adaptation of WHO recommendations for a positive pregnancy and postnatal experience
+  - Publié : 2025-05-09
+  - URL : https://www.who.int/publications/i/item/9789240105164
+  - Usage : contenu CPN/postnatal, signes de danger à transmettre aux familles.
+
+[R17] OMS — Operational definitions of major direct obstetric complications and ICD-11 codes
+  - Publié : 2025-02-19
+  - URL : https://emonc.org/assets/tools/en/operational-definitions-of-major-direct-obstetric-complications-and-icd11.pdf
+  - Usage : définitions HPP, pré-éclampsie sévère, éclampsie. Seuils d'alerte.
+
+[R18] NICE — Intrapartum care (NG235)
+  - Publié : 2023-09-29, mis à jour : 2026-06-09 (version utilisée >= 2024)
+  - URL : https://www.nice.org.uk/guidance/ng235
+  - Usage : surveillance post-partum immédiat, alerte saignement.
+
+[R19] Actulome (presse, Togo) — Numéros d'urgence au Togo
+  - Publié : 2026-11-10
+  - URL : https://actulome.com/numeros-durgence-togo-intervention-rapide
+  - Usage : numéros affichés (8200 SAMU, 118 pompiers, 117 police, 1011). SOURCE SECONDAIRE :
+    à reconfirmer auprès des autorités togolaises avant diffusion large. Le site affiche cet avertissement.
+
+TABLE DE COUVERTURE (situation -> références)
+- saignement-abondant : R01, R02, R07, R17, R18
+- saignement-entre-regles : R07, R09
+- saignement-apres-rapports : R03, R09
+- saignement-apres-menopause : R09
+- retard-regles : R01, R08
+- douleur-bas-ventre : R01, R03, R08, R17
+- douleur-pendant-rapports : R03, R09
+- pertes-vaginales : R03, R04
+- demangeaisons-vulve : R03, R04
+- brulures-urinaires : R01, R03
+- masse-sein : R09, R12, R13
+- ecoulement-mamelon : R09, R12
+- grossesse-saignement : R01, R02, R08, R16, R17
+
+NOTE SÉCURITÉ / LIMITES
+- Ces règles sont des supports d'orientation, pas des diagnostics.
+- La validation médicale humaine (comité médical) est obligatoire avant usage réel.
+- Les numéros d'urgence doivent être confirmés localement.
+- L'assistante intégrée au site est locale/déterministe ; aucune donnée santé n'est envoyée.

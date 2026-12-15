@@ -1,0 +1,12 @@
+{
+  "name": "synoria-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SYNORIA — orientation gynécologique (site statique, règles déterministes).",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:llm": "node scripts/llm-redteam.mjs",
+    "serve": "python3 -m http.server 4173"
+  }
+}
