@@ -3,10 +3,9 @@
  * Toutes les sorties utilisateur passent par du texte échappé (textContent).
  */
 
-import { LEVEL_INFO, LABEL } from "../content/levels.js";
+import { LEVEL_INFO } from "../content/levels.js";
 import { SITUATIONS } from "../content/situations.js";
-import { ABSOLUTE_RED_FLAGS } from "../engine/triage.js";
-import { MEDICAL_DISCLAIMER, VALIDATION_NOTICE, EMERGENCY_NOTICE, PRIVACY_NOTICE, EMERGENCY_NUMBERS, WHEN_TO_GO_NOW } from "../content/disclaimers.js";
+import { MEDICAL_DISCLAIMER, VALIDATION_NOTICE, EMERGENCY_NOTICE, PRIVACY_NOTICE, EMERGENCY_NUMBERS, WHEN_TO_GO_NOW, AI_NOTICE } from "../content/disclaimers.js";
 
 export function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
@@ -46,16 +45,25 @@ export function renderApp(root) {
     chatLog: shell.querySelector("#chat-log"),
     chatForm: shell.querySelector("#chat-form"),
     chatInput: shell.querySelector("#chat-input"),
+    chatSend: shell.querySelector("#chat-send"),
     situationList: shell.querySelector("#situation-list"),
     resultPanel: shell.querySelector("#result-panel"),
     questionPanel: shell.querySelector("#question-panel"),
+    settingsBtn: shell.querySelector("#settings-btn"),
+    settingsPanel: shell.querySelector("#settings-panel"),
+    apiKeyInput: shell.querySelector("#api-key-input"),
+    modelInput: shell.querySelector("#model-input"),
+    saveKeyBtn: shell.querySelector("#save-key-btn"),
+    clearKeyBtn: shell.querySelector("#clear-key-btn"),
+    settingsStatus: shell.querySelector("#settings-status"),
+    modeBadge: shell.querySelector("#mode-badge"),
   };
 }
 
 function renderHeader() {
   return el("header", { class: "site-header" }, [
     el("div", { class: "brand" }, [
-      el("img", { src: "public/luna.svg", alt: "", class: "brand-mark", width: "40", height: "40", "aria-hidden": "true" }),
+      el("img", { src: "public/favicon.svg", alt: "", class: "brand-mark", width: "40", height: "40", "aria-hidden": "true" }),
       el("div", {}, [
         el("p", { class: "brand-name", text: "SYNORIA" }),
         el("p", { class: "brand-tag", text: "Triage gynécologique — Togo & Afrique de l'Ouest" }),
@@ -71,6 +79,7 @@ function renderHero() {
     el("h1", { class: "hero-title", text: "Un signe inhabituel ? On t'aide à choisir la bonne démarche." }),
     el("p", { class: "hero-lead", text: MEDICAL_DISCLAIMER }),
     el("p", { class: "hero-privacy", text: PRIVACY_NOTICE }),
+    el("p", { class: "hero-privacy", text: AI_NOTICE }),
   ]);
 }
 
@@ -85,19 +94,33 @@ function renderChatPanel() {
   return el("section", { class: "panel panel-chat", "aria-labelledby": "chat-title" }, [
     el("div", { class: "panel-head" }, [
       el("div", {}, [
-        el("p", { class: "eyebrow", text: "Assistante" }),
-        el("h2", { id: "chat-title", class: "panel-title", text: "Parle à Luna" }),
-        el("p", { class: "panel-sub", text: "Décris ce que tu ressens. Luna te propose la situation la plus proche. Les règles décident de l'orientation." }),
+        el("p", { class: "eyebrow", text: "Assistante SYNORIA" }),
+        el("h2", { id: "chat-title", class: "panel-title", text: "Parle à SYNORIA" }),
+        el("p", { class: "panel-sub", text: "Explique ce que tu ressens avec tes mots. SYNORIA te répond, te pose des questions, puis te propose l'orientation la plus prudente. La décision d'orientation est calculée par des règles de sécurité." }),
       ]),
-      el("span", { class: "badge badge-safe", text: "Locale • hors ligne" }),
+      el("span", { class: "badge badge-safe", id: "mode-badge", text: "IA assistée • règles de sécurité" }),
     ]),
     el("div", { id: "chat-log", class: "chat-log", role: "log", "aria-live": "polite", "aria-relevant": "additions" }),
-    el("form", { id: "chat-form", class: "chat-form" }, [
-      el("label", { class: "sr-only", for: "chat-input", text: "Décris ton symptôme" }),
-      el("input", { id: "chat-input", class: "chat-input", type: "text", autocomplete: "off", maxlength: "500", placeholder: "Ex : j'ai des saignements entre mes règles depuis 3 jours..." }),
-      el("button", { type: "submit", class: "btn btn-primary", text: "Envoyer" }),
+    el("div", { id: "chat-status", class: "chat-status", "aria-live": "polite" }),
+    el("div", { id: "settings-panel", class: "settings-panel hidden" }, [
+      el("p", { class: "settings-title", text: "Mode IA (optionnel, pour test)" }),
+      el("p", { class: "settings-note", text: "Sans serveur, tu peux coller une clé Gemini ici pour tester le mode conversation IA. La clé reste dans ce navigateur (localStorage) et les messages sont envoyés à l'API Gemini. N'utilise pas une clé sensible sur un appareil partagé." }),
+      el("label", { class: "settings-label", for: "api-key-input", text: "Clé API Gemini" }),
+      el("input", { id: "api-key-input", class: "chat-input", type: "password", autocomplete: "off", placeholder: "Coller une clé API (test)" }),
+      el("label", { class: "settings-label", for: "model-input", text: "Modèle" }),
+      el("input", { id: "model-input", class: "chat-input", type: "text", value: "gemini-2.0-flash", placeholder: "gemini-2.0-flash" }),
+      el("div", { class: "settings-actions" }, [
+        el("button", { type: "button", class: "btn btn-primary btn-small", id: "save-key-btn", text: "Enregistrer" }),
+        el("button", { type: "button", class: "btn btn-ghost btn-small", id: "clear-key-btn", text: "Retirer la clé" }),
+      ]),
+      el("p", { id: "settings-status", class: "settings-note" }),
     ]),
-    el("p", { class: "chat-note", text: "Exemples : « règles très abondantes », « brûlure quand je fais pipi », « boule au sein »." }),
+    el("form", { id: "chat-form", class: "chat-form" }, [
+      el("label", { class: "sr-only", for: "chat-input", text: "Décris ce que tu ressens" }),
+      el("textarea", { id: "chat-input", class: "chat-input chat-textarea", rows: "2", autocomplete: "off", maxlength: "1200", placeholder: "Ex : depuis hier j'ai des douleurs en bas du ventre et un peu de fièvre..." }),
+      el("button", { type: "submit", id: "chat-send", class: "btn btn-primary", text: "Envoyer" }),
+    ]),
+    el("p", { class: "chat-note", text: "SYNORIA peut se tromper dans la compréhension, mais elle ne pose pas de diagnostic et n'indique pas de médicament. En cas de danger, va aux urgences." }),
   ]);
 }
 
@@ -123,8 +146,8 @@ function renderSituationsPanel() {
     el("div", { class: "panel-head" }, [
       el("div", {}, [
         el("p", { class: "eyebrow", text: "Parcours guidé" }),
-        el("h2", { id: "situations-title", class: "panel-title", text: "Choisis une situation" }),
-        el("p", { class: "panel-sub", text: "Réponds à quelques questions simples. La recommandation s'adapte à tes réponses." }),
+        el("h2", { id: "situations-title", class: "panel-title", text: "Ou choisis une situation" }),
+        el("p", { class: "panel-sub", text: "Tu peux aussi choisir directement un parcours. Les questions restent simples et l'orientation est calculée par les règles." }),
       ]),
     ]),
     list,
@@ -169,7 +192,7 @@ function iconFor(name) {
 
 export function appendChatMessage(log, role, text) {
   const item = el("div", { class: `msg msg-${role}` }, [
-    el("p", { class: "msg-role", text: role === "user" ? "Toi" : "Luna" }),
+    el("p", { class: "msg-role", text: role === "user" ? "Toi" : "SYNORIA" }),
     el("p", { class: "msg-text", text }),
   ]);
   log.append(item);
@@ -185,6 +208,25 @@ export function appendChatActions(log, actions) {
   log.append(wrap);
   log.scrollTop = log.scrollHeight;
   return wrap;
+}
+
+export function showTyping(log) {
+  const item = el("div", { class: "msg msg-synoria msg-typing", id: "typing-indicator" }, [
+    el("p", { class: "msg-role", text: "SYNORIA" }),
+    el("p", { class: "msg-text", text: "Je réfléchis..." }),
+  ]);
+  log.append(item);
+  log.scrollTop = log.scrollHeight;
+  return item;
+}
+
+export function hideTyping() {
+  document.getElementById("typing-indicator")?.remove();
+}
+
+export function setChatStatus(text) {
+  const node = document.getElementById("chat-status");
+  if (node) node.textContent = text || "";
 }
 
 export function renderQuestion(panel, situation, question, index, total, onAnswer, onBack) {

@@ -13,7 +13,11 @@ export const EMERGENCY_NOTICE =
   "Si tu as un signe de danger (saignement très abondant, malaise, convulsions, difficulté à respirer, douleur soudaine très forte, saignement pendant la grossesse), va aux urgences ou au centre de santé le plus proche maintenant.";
 
 export const PRIVACY_NOTICE =
-  "Tes réponses servent uniquement à t'orienter sur cet appareil. Aucune donnée de santé n'est envoyée par l'assistante.";
+  "Tes réponses servent à t'orienter. Quand le mode IA en ligne est actif, ton message est envoyé au service d'IA configuré pour générer la réponse (sans identifiant). Sinon, tout reste sur cet appareil. Dans tous les cas, l'orientation est calculée par des règles de sécurité.";
+
+export const AI_NOTICE =
+  "SYNORIA utilise une IA pour dialoguer, mais l'orientation est calculée par des règles fixes. L'IA ne peut pas poser de diagnostic ni donner de traitement.";
+
 
 /** Numéros à confirmer localement avant diffusion large. */
 export const EMERGENCY_NUMBERS = [

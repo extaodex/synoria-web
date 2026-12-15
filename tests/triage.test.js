@@ -5,10 +5,12 @@ import path from "node:path";
 
 import { SITUATIONS, SITUATIONS_BY_ID } from "../src/content/situations.js";
 import { REFERENCES, REFERENCES_BY_ID, isRecentEnough, MIN_REFERENCE_DATE, referenceDate } from "../src/content/references.js";
-import { LEVEL, SEVERITY, isUnknown } from "../src/content/levels.js";
+import { LEVEL, SEVERITY } from "../src/content/levels.js";
 import { evaluate, matches, nextQuestion, remainingQuestions, applySafetyFloor, ABSOLUTE_RED_FLAGS, redFlagResult } from "../src/engine/triage.js";
 import { classify, detectRedFlags, normalize, extractSignals } from "../src/ai/nlu.js";
 import { checkOutput, isSafe } from "../src/ai/verifier.js";
+import { buildRulesContext, computeVerdict } from "../src/ai/engine_bridge.js";
+import { SYSTEM_PROMPT } from "../src/ai/prompt.js";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
@@ -63,22 +65,19 @@ test("at least 10 situations, each with valid structure", () => {
     for (const r of s.rules) {
       assert.ok(r.id && r.level && r.reason && r.when, `${s.id} bad rule`);
       assert.ok(SEVERITY[r.level], `${s.id}.${r.id} unknown level ${r.level}`);
-      // rule must reference known question ids
       for (const k of Object.keys(r.when)) {
         assert.ok(qIds.has(k), `${s.id}.${r.id} references unknown question ${k}`);
       }
-      // reason must not contain diagnostic/prescription words
       assert.ok(isSafe(r.reason), `${s.id}.${r.id} unsafe reason: ${r.reason}`);
     }
     assert.ok(isSafe(s.default.reason), `${s.id} unsafe default reason`);
   }
 });
 
-test("every situation has at least one path to each reachable safety level conceptually (urgence or consultation exists)", () => {
+test("every situation has a safe escalation level", () => {
   for (const s of SITUATIONS) {
     const levels = new Set(s.rules.map((r) => r.level));
     levels.add(s.default.level);
-    // every situation must be able to escalate to consultation or urgence
     assert.ok(levels.has(LEVEL.CONSULTATION) || levels.has(LEVEL.URGENCE), `${s.id} has no safe escalation`);
   }
 });
@@ -109,7 +108,6 @@ test("evaluate returns default when no rule matches", () => {
 
 test("evaluate applies most severe matching rule (first match wins) and never down-grades", () => {
   const s = SITUATIONS_BY_ID["saignement-abondant"];
-  // protection 1h => urgence regardless of others
   const r = evaluate(s, { depuis: "moins-24h", protection: "1h", caillots: "non", faiblesse: "non", grossesse: "non" });
   assert.equal(r.level, LEVEL.URGENCE);
   assert.equal(r.ruleId, "S1-R1");
@@ -117,11 +115,8 @@ test("evaluate applies most severe matching rule (first match wins) and never do
 
 test("evaluate escalates on unknown (safety floor)", () => {
   const s = SITUATIONS_BY_ID["demangeaisons-vulve"];
-  // would be pharmacie (S9-R4) but has unknown on plaies => escalated to consultation
   const r = evaluate(s, { pertes: "oui", plaies: "sais-pas", frequence: "premiere", diabete: "non" });
-  // no rule matches because plaies is unknown (not "non"), so default applies (consultation) which is safe.
   assert.ok(SEVERITY[r.level] >= SEVERITY[LEVEL.CONSULTATION]);
-  // also verify explicit floor function escalates surveillance
   assert.equal(applySafetyFloor(LEVEL.SURVEILLANCE, { x: "sais-pas" }), LEVEL.CONSULTATION);
 });
 
@@ -201,7 +196,6 @@ test("detectRedFlags catches danger phrases", () => {
 });
 
 test("detectRedFlags ignores negated/benign text", () => {
-  // "pas enceinte" should not trigger pregnancy bleeding flag
   const flags = detectRedFlags("je ne suis pas enceinte et j'ai un peu mal au ventre");
   assert.ok(!flags.includes("RF-GROSSESSE-SAIGNEMENT"));
 });
@@ -253,4 +247,28 @@ test("verifier rejects diagnosis/prescription/cancer/reassurance", () => {
 test("verifier rejects empty", () => {
   assert.equal(isSafe(""), false);
   assert.equal(isSafe("   "), false);
+});
+
+// --- AI-first guardrails ---
+
+test("system prompt contains explicit prohibitions and rule authority", () => {
+  const p = SYSTEM_PROMPT.toLowerCase();
+  for (const token of ["diagnostic", "prescris", "médicament", "posologie", "cancer", "pas grave", "urgence", "règles"]) {
+    assert.ok(p.includes(token), `missing token in prompt: ${token}`);
+  }
+  assert.ok(p.includes("json"), "prompt should enforce JSON response");
+});
+
+test("engine bridge computes verdict from rules (LLM not authority)", () => {
+  const verdict = computeVerdict("grossesse-saignement", { enceinte: "oui", stade: "t1", abondance: "traces", douleur: "non", malaise: "non" });
+  assert.equal(verdict.level, LEVEL.URGENCE);
+  assert.equal(verdict.situationId, "grossesse-saignement");
+});
+
+test("rules context exposes situations without exposing a diagnosis", () => {
+  const ctx = buildRulesContext();
+  assert.ok(Array.isArray(ctx.situations) && ctx.situations.length >= 10);
+  assert.ok(Array.isArray(ctx.red_flags) && ctx.red_flags.length >= 5);
+  const serialized = JSON.stringify(ctx).toLowerCase();
+  assert.ok(!serialized.includes("diagnostic probable"));
 });
